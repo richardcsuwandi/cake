@@ -174,7 +174,7 @@ class CAKE:
         # mutation step
         if np.random.rand() < self.mutation_prob:
             # select the fittest kernel to mutate
-            kernel_to_mutate = max(self.population, key=lambda x: self.population[x]["fitness"])
+            kernel_to_mutate = min(self.population, key=lambda x: self.population[x]["fitness"])
             try:
                 response = self(MUTATION_PROMPT_TEMPLATE.format_map({
                     "kernel": kernel_to_mutate,
