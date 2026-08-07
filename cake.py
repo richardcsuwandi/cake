@@ -197,7 +197,8 @@ class CAKE:
         # sort population by fitness
         self.population = dict(sorted(self.population.items(), key=lambda x: x[1]["fitness"])) # sort by fitness
         self.population = dict(list(self.population.items())[:self.num_population]) # keep the top kernels
-        self.population_prob = torch.softmax(torch.tensor([self.population[kernel]["fitness"] for kernel in self.population], dtype=torch.float64), dim=0)
+        fitness_values = torch.tensor([self.population[kernel]["fitness"] for kernel in self.population], dtype=torch.float64)
+        self.population_prob = torch.softmax(-fitness_values, dim=0) # lower BIC (better fit) gets higher probability
 
     def get_best_kernel(self):
         """
@@ -205,7 +206,7 @@ class CAKE:
         Returns:
             str: the best kernel in the population.
         """
-        return max(self.population, key=lambda x: self.population[x]["fitness"])
+        return min(self.population, key=lambda x: self.population[x]["fitness"])
 
     def get_next_query(self, bounds):
         """
