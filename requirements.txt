@@ -6,3 +6,7 @@ openai==0.28.1
 seaborn==0.13.2
 torch==2.0.1
 tqdm==4.66.1
+
+# only needed for hpobench_exp.py (HPOBench ML hyperparameter tuning tasks)
+hpobench
+ConfigSpace

@@ -1,10 +1,6 @@
 import torch
 import botorch
 
-from hpobench.benchmarks.ml import LRBenchmark, SVMBenchmark, RandomForestBenchmark, NNBenchmark
-from hpobench.benchmarks.ml.xgboost_benchmark import XGBoostBenchmark
-import ConfigSpace as CS
-
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 # BoTorch test functions: https://botorch.org/api/test_functions.html.
@@ -58,6 +54,8 @@ TASK_IDS = {
 }
 
 def get_bounds(config_space, custom_bounds):
+    import ConfigSpace as CS
+
     bounds = []
     for hp_name, (lower, upper) in custom_bounds.items():
         hp = config_space.get_hyperparameter(hp_name)
@@ -71,6 +69,9 @@ def get_bounds(config_space, custom_bounds):
     return torch.tensor(bounds).T
 
 def get_task(ml_model, dataset, seed=0):
+    from hpobench.benchmarks.ml import LRBenchmark, SVMBenchmark, RandomForestBenchmark, NNBenchmark
+    from hpobench.benchmarks.ml.xgboost_benchmark import XGBoostBenchmark
+
     if ml_model == "lr":
         benchmark = LRBenchmark(task_id=TASK_IDS[dataset], rng=seed)
         custom_bounds = {
